@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.diarymanager.HelloController">
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Backup" onAction="#onBackupClick"/>
+                <MenuItem text="Exit" onAction="#onExitClick"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Diary Entries" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <ListView fx:id="entriesListView" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="10">
+                <Button text="Read Selected" onAction="#onReadClick"/>
+                <Button text="New Entry" onAction="#onNewEntryClick"/>
+                <TextField fx:id="searchField" promptText="Search..." HBox.hgrow="ALWAYS"/>
+                <Button text="Search" onAction="#onSearchClick"/>
+            </HBox>
+        </VBox>
+    </center>
+    <right>
+        <VBox spacing="10" prefWidth="300">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Entry Content" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <TextArea fx:id="contentArea" wrapText="true" VBox.vgrow="ALWAYS"/>
+            <Button text="Save Entry" fx:id="saveButton" onAction="#onSaveClick" disable="true"/>
+        </VBox>
+    </right>
+</BorderPane>

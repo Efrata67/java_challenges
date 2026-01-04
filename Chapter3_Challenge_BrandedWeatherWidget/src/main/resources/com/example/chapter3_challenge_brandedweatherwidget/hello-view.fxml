@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.chapter3_challenge_brandedweatherwidget.HelloController"
+            stylesheets="@style.css">
+    <top>
+        <VBox alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+            <HBox alignment="CENTER" spacing="10">
+                <TextField fx:id="cityTextField" promptText="Enter City Name"/>
+                <Button fx:id="refreshButton" text="Refresh" onAction="#onRefreshButtonClick"/>
+            </HBox>
+            <Label fx:id="cityNameLabel" text="City Name" styleClass="city-heading"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <Label fx:id="tempLabel" text="--" styleClass="temp-text"/>
+            <Label fx:id="conditionLabel" text="--" styleClass="condition-text"/>
+
+            <!-- Shape for EcoLife: A Leaf (SVG Path) -->
+            <SVGPath fx:id="themeShape" content="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"
+                     styleClass="theme-shape" scaleX="3" scaleY="3"/>
+
+            <Label fx:id="gardeningTipLabel" text="Enter a city to get gardening tips." styleClass="tip-text"/>
+            <Label fx:id="aqiLabel" text="AQI: --" styleClass="aqi-text"/>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox fx:id="forecastBox" alignment="CENTER" spacing="20" styleClass="forecast-container">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <!-- Forecast items -->
+            <VBox styleClass="forecast-item">
+                <Label text="Day 1"/>
+                <Label fx:id="day1Temp" text="--"/>
+                <Label fx:id="day1Cond" text="--"/>
+            </VBox>
+            <VBox styleClass="forecast-item">
+                <Label text="Day 2"/>
+                <Label fx:id="day2Temp" text="--"/>
+                <Label fx:id="day2Cond" text="--"/>
+            </VBox>
+            <VBox styleClass="forecast-item">
+                <Label text="Day 3"/>
+                <Label fx:id="day3Temp" text="--"/>
+                <Label fx:id="day3Cond" text="--"/>
+            </VBox>
+        </HBox>
+    </bottom>
+</BorderPane>
